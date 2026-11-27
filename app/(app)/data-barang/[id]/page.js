@@ -5,7 +5,8 @@ import PageTop from '@/components/PageTop';
 import QrCode from '@/components/QrCode';
 import ConfirmForm from '@/components/ConfirmForm';
 import { getSession } from '@/lib/session';
-import { getBarang, badge, cap, rp, tgl, waktu } from '@/lib/barang';
+import { badge, cap, rp, tgl, waktu } from '@/lib/barang';
+import { getBarang } from '@/lib/barang.server';
 import { setAktif, hapusPermanen } from '../actions';
 export const dynamic = 'force-dynamic';
 export default async function Detail({ params }) {

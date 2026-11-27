@@ -2,7 +2,8 @@
 import { revalidatePath } from 'next/cache';
 import { sql } from '@/lib/db';
 import { getSession, isAdmin } from '@/lib/session';
-import { KATEGORI, KONDISI, logAktivitas } from '@/lib/barang';
+import { KATEGORI, KONDISI } from '@/lib/barang';
+import { logAktivitas } from '@/lib/barang.server';
 
 async function needSession() {
   const s = await getSession();

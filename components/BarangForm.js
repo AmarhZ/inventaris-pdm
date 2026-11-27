@@ -18,7 +18,7 @@ export default function BarangForm({ action, barang = {}, label }) {
         <div>
           <F v={v} name="nama_barang" label="Nama Barang" req />
           <S v={v} name="kategori" label="Kategori" opts={KATEGORI} />
-          <F v={v} name="tanggal_pembelian" label="Tanggal Pembelian" type="date" req defaultValue={v.tanggal_pembelian || v.tgl || new Date().toISOString().slice(0, 10)} />
+          <F v={v} name="tanggal_pembelian" label="Tanggal Pembelian" type="date" req defaultValue={state?.values?.tanggal_pembelian || barang.tgl || new Date().toISOString().slice(0, 10)} />
           <F v={v} name="unit" label="Unit" req placeholder="Unit, Lusin, Buah..." />
           <div className="fg"><label>Detail / Spesifikasi</label><textarea name="detail" rows={4} defaultValue={v.detail ?? ''} /></div>
         </div>

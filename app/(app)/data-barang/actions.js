@@ -3,7 +3,8 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { sql } from '@/lib/db';
 import { requireAdmin } from '@/lib/session';
-import { KATEGORI, KONDISI, logAktivitas, nextKode } from '@/lib/barang';
+import { KATEGORI, KONDISI } from '@/lib/barang';
+import { logAktivitas, nextKode } from '@/lib/barang.server';
 
 function parse(fd) {
   const v = {

@@ -2,7 +2,7 @@
 import { revalidatePath } from 'next/cache';
 import { sql } from '@/lib/db';
 import { requireAdmin } from '@/lib/session';
-import { logAktivitas } from '@/lib/barang';
+import { logAktivitas } from '@/lib/barang.server';
 const OK = ['disetujui', 'ditolak'];
 export async function setMutasi(id, status) {
   const s = await requireAdmin();

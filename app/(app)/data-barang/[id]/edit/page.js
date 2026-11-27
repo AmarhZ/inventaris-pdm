@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import PageTop from '@/components/PageTop';
 import BarangForm from '@/components/BarangForm';
-import { getBarang } from '@/lib/barang';
+import { getBarang } from '@/lib/barang.server';
 import { updateBarang } from '../../actions';
 export default async function Edit({ params }) {
   const { id } = await params;
