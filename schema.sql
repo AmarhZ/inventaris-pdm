@@ -1,14 +1,4 @@
 -- Jalankan di Neon SQL Editor. Konversi dari database.sql (MySQL) ke PostgreSQL.
-CREATE TABLE users (
-  id SERIAL PRIMARY KEY,
-  username VARCHAR(50) UNIQUE NOT NULL,
-  password VARCHAR(255) NOT NULL,
-  email VARCHAR(100) UNIQUE NOT NULL,
-  role VARCHAR(20) NOT NULL DEFAULT 'user' CHECK (role IN ('super_admin','admin','user')),
-  foto_profil TEXT,
-  created_at TIMESTAMPTZ DEFAULT now(),
-  updated_at TIMESTAMPTZ DEFAULT now()
-);
 CREATE TABLE barang (
   id SERIAL PRIMARY KEY,
   kode_barang VARCHAR(20) UNIQUE NOT NULL,
@@ -29,7 +19,7 @@ CREATE TABLE barang (
 CREATE TABLE log_barang (
   id SERIAL PRIMARY KEY,
   barang_id INT REFERENCES barang(id) ON DELETE CASCADE, -- boleh NULL untuk log request barang
-  user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  username VARCHAR(50) NOT NULL,
   action VARCHAR(50) NOT NULL,
   keterangan TEXT,
   created_at TIMESTAMPTZ DEFAULT now()
@@ -37,7 +27,7 @@ CREATE TABLE log_barang (
 CREATE TABLE mutasi (
   id SERIAL PRIMARY KEY,
   barang_id INT NOT NULL REFERENCES barang(id) ON DELETE CASCADE,
-  user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  username VARCHAR(50) NOT NULL,
   dari_lokasi VARCHAR(100) NOT NULL,
   ke_lokasi VARCHAR(100) NOT NULL,
   alasan TEXT,
@@ -47,7 +37,7 @@ CREATE TABLE mutasi (
 );
 CREATE TABLE request_barang (
   id SERIAL PRIMARY KEY,
-  user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  username VARCHAR(50) NOT NULL,
   nama_barang VARCHAR(100) NOT NULL,
   kategori VARCHAR(20) NOT NULL CHECK (kategori IN ('Elektronik','Mebler','Kendaraan','Pecah belah','Kebersihan')),
   alasan TEXT NOT NULL,
@@ -59,3 +49,13 @@ CREATE TABLE request_barang (
 );
 CREATE INDEX idx_barang_status ON barang(status);
 CREATE INDEX idx_log_barang ON log_barang(barang_id, created_at DESC);
+
+CREATE TABLE users (
+  id SERIAL PRIMARY KEY,
+  username VARCHAR(50) UNIQUE NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  email VARCHAR(100) UNIQUE NOT NULL,
+  role VARCHAR(20) NOT NULL DEFAULT 'user' CHECK (role IN ('super_admin','admin','user')),
+  created_at TIMESTAMPTZ DEFAULT now(),
+  updated_at TIMESTAMPTZ DEFAULT now()
+);

@@ -19,8 +19,8 @@ export default async function Dashboard() {
         COUNT(*) FILTER (WHERE kondisi IN ('rusak ringan','rusak berat','rusak'))::int AS rusak FROM barang WHERE status='aktif'`,
     sql`SELECT kondisi AS label, COUNT(*)::int AS n FROM barang WHERE status='aktif' GROUP BY kondisi ORDER BY n DESC`,
     sql`SELECT kategori AS label, COUNT(*)::int AS n FROM barang WHERE status='aktif' GROUP BY kategori ORDER BY n DESC`,
-    sql`SELECT l.action, l.created_at, u.username, b.nama_barang FROM log_barang l
-        JOIN users u ON u.id=l.user_id LEFT JOIN barang b ON b.id=l.barang_id ORDER BY l.created_at DESC LIMIT 10`,
+    sql`SELECT l.action, l.created_at, l.username, b.nama_barang FROM log_barang l
+        LEFT JOIN barang b ON b.id=l.barang_id ORDER BY l.created_at DESC LIMIT 10`,
   ]);
   const cards = [['#4CAF50', 'Total Barang', st.total], ['#FFC107', 'Total Kategori', st.kat], ['#2196F3', 'Total Nilai Aset', rp(st.nilai)], ['#dc3545', 'Barang Rusak', st.rusak]];
   const kc = { baik: '#4CAF50', aktif: '#4CAF50', 'rusak ringan': '#FFC107', 'rusak berat': '#dc3545', rusak: '#dc3545', 'perlu perbaikan': '#2196F3', dipinjam: '#6f42c1' };

@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { logout } from '@/app/login/actions';
 const NAV = [
   ['/dashboard', 'Dashboard', false], ['/data-barang', 'Data Barang', true], ['/scan-barang', 'Scan Barang', false],
-  ['/laporan', 'Laporan', true], ['/akun', 'Kelola Akun', true],
+  ['/persetujuan', 'Persetujuan', true], ['/laporan', 'Laporan', true], ['/akun', 'Kelola Akun', true],
 ];
 export default function Sidebar({ admin }) {
   const path = usePathname();

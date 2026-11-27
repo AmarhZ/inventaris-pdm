@@ -3,8 +3,8 @@
 ## Menjalankan lokal
 1. Buat project di https://console.neon.tech, salin *pooled connection string*.
 2. Buka **SQL Editor** di Neon, tempel isi `schema.sql`, jalankan.
-3. `cp .env.example .env.local`, isi `DATABASE_URL`, `AUTH_SECRET`, dan `AUTH_USERS`. Hash password dibuat dengan `npm run hash -- "passwordmu"` (satu hash per akun). Di Vercel, tempel nilai JSON `AUTH_USERS` apa adanya (tanpa tanda kutip luar).
-4. `npm install`, lalu `npm run seed` (hanya untuk data barang contoh; login tidak memakai tabel `users` lagi).
+3. `cp .env.example .env.local`, isi `DATABASE_URL`, `AUTH_SECRET`, dan `SEED_*` (akun super admin pertama).
+4. `npm install`, lalu `npm run seed` (membuat akun super admin dari `SEED_*` dan data barang contoh). Akun lain dibuat dari menu Kelola Akun.
 5. `npm run dev`, buka http://localhost:3000.
 
 ## Deploy ke Vercel
