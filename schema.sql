@@ -1,4 +1,11 @@
 -- Jalankan di Neon SQL Editor. Konversi dari database.sql (MySQL) ke PostgreSQL.
+CREATE TABLE lokasi (
+  id SERIAL PRIMARY KEY,
+  nama VARCHAR(60) NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+CREATE UNIQUE INDEX uq_lokasi_nama ON lokasi (lower(nama));
+
 CREATE TABLE barang (
   id SERIAL PRIMARY KEY,
   kode_barang VARCHAR(20) UNIQUE NOT NULL,
@@ -11,6 +18,7 @@ CREATE TABLE barang (
   harga NUMERIC(15,2) NOT NULL DEFAULT 0,
   kondisi VARCHAR(20) NOT NULL DEFAULT 'baik' CHECK (kondisi IN ('baik','rusak ringan','rusak berat','perlu perbaikan','dipinjam','aktif','rusak')),
   detail TEXT,
+  lokasi_id INT REFERENCES lokasi(id) ON DELETE RESTRICT,
   status VARCHAR(15) NOT NULL DEFAULT 'aktif' CHECK (status IN ('aktif','tidak_aktif','dihapus')),
   created_at TIMESTAMPTZ DEFAULT now(),
   updated_at TIMESTAMPTZ DEFAULT now(),
@@ -30,6 +38,8 @@ CREATE TABLE mutasi (
   username VARCHAR(50) NOT NULL,
   dari_lokasi VARCHAR(100) NOT NULL,
   ke_lokasi VARCHAR(100) NOT NULL,
+  dari_lokasi_id INT REFERENCES lokasi(id) ON DELETE SET NULL,
+  ke_lokasi_id INT REFERENCES lokasi(id) ON DELETE SET NULL,
   alasan TEXT,
   status VARCHAR(15) NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','disetujui','ditolak')),
   created_at TIMESTAMPTZ DEFAULT now(),
@@ -59,3 +69,6 @@ CREATE TABLE users (
   created_at TIMESTAMPTZ DEFAULT now(),
   updated_at TIMESTAMPTZ DEFAULT now()
 );
+
+CREATE INDEX idx_barang_lokasi ON barang(lokasi_id);
+INSERT INTO lokasi (nama) VALUES ('Kantor PDM'), ('Aula'), ('Gudang'), ('Ruang Rapat'), ('Garasi');

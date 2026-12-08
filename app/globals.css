@@ -67,3 +67,56 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;co
 .kv b,.kv div{word-break:break-word}
 .print-title{display:none}
 @media print{.sb,.noprint,.tabs{display:none!important}.app{display:block;background:#fff}.main{padding:0}.card{border:0;padding:0}.print-title{display:block;margin-bottom:12px}.top .me{display:none}.bars div{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* ===== Desain tegas (dari bold.css) ===== */
+html body .app{background:#E9F0E6}
+html body .app .sb{background:#1B5E20;padding:22px 12px}
+html body .app .sb a{border-radius:6px;font-weight:700;font-size:13.5px;padding:12px 14px;color:rgba(255,255,255,.88)}
+html body .app .sb a.on{background:#FFC107;color:#14451A;box-shadow:none;font-weight:800}
+html body .app .bwrap b{font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+html body .app .top{border-bottom:3px solid #1B5E20;padding:20px 0 16px;margin-bottom:22px}
+html body .app .top h1{font-size:30px;font-weight:800;letter-spacing:-.02em;color:#14451A}
+html body .app .top p{font-weight:500}
+html body .app .me{border:2px solid #1B5E20;border-radius:6px;background:#fff;font-weight:700}
+html body .app .av{border-radius:4px;background:#1B5E20}
+html body .app .card{border:2px solid #1B5E20;border-top:6px solid #4CAF50;border-radius:8px;box-shadow:4px 4px 0 rgba(27,94,32,.18)}
+html body .app .card .card{border:2px solid #cfdacb;border-left:6px solid #2E7D32;box-shadow:none;border-radius:6px}
+html body .app .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:#14451A;border-bottom:2px solid #E1E9DD;padding-bottom:10px}
+html body .app .btn{border-radius:6px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:12.5px;padding:11px 18px;box-shadow:0 3px 0 #14451A}
+html body .app .btn.o{background:#fff;border:2px solid #1B5E20;color:#1B5E20;box-shadow:0 3px 0 rgba(27,94,32,.35)}
+html body .app table th{background:#1B5E20;color:#fff;text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:800;padding:12px}
+html body .app table td{border-bottom:2px solid #E1E9DD;font-weight:500}
+html body .app table tr:nth-child(even) td{background:#F6F9F4}
+html body .app .b{border-radius:4px;text-transform:uppercase;letter-spacing:.04em;font-weight:800;font-size:11px;border:1.5px solid currentColor}
+html body .app .tabs a{border-radius:6px;font-weight:800;background:#fff;border:2px solid #cfdacb;color:#2f4a2c}
+html body .app .tabs a.on{background:#1B5E20;color:#fff;border-color:#1B5E20;box-shadow:0 3px 0 #FFC107}
+html body .app .fl input{border:2px solid #8fa889;border-radius:6px;font-weight:600}
+html body .app .fl select{border:2px solid #8fa889;border-radius:6px;font-weight:600}
+html body .app .fg input{border:2px solid #8fa889;border-radius:6px;font-weight:600}
+html body .app .fg select{border:2px solid #8fa889;border-radius:6px;font-weight:600}
+html body .app .fg textarea{border:2px solid #8fa889;border-radius:6px;font-weight:600}
+html body .app .fg label{text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;font-weight:800;color:#2f4a2c}
+html body .app .st b{font-size:30px;font-weight:800;letter-spacing:-.02em}
+html body .app .st small{text-transform:uppercase;letter-spacing:.07em;font-weight:700;font-size:11px}
+html body .app .ic{border-radius:6px}
+html body .app .bars div{border-radius:3px 3px 0 0}
+html body .app .kv span{text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:800}
+html body .app .sb a{display:flex;align-items:center}
+html body .app .nb{margin-left:auto;background:#dc3545;color:#fff;border-radius:999px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;padding:0 6px}
+.note{background:#FFF3CD;border-left:8px solid #FFC107;border-radius:6px;padding:12px 16px;margin-bottom:16px;font-weight:700;color:#5c4400}
+.banner{background:#FFF3CD;border:2px solid #FFC107;border-left:8px solid #FFC107;border-radius:6px;padding:14px 18px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;color:#5c4400}
+.pager{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:18px}
+/* ===== Login tegas ===== */
+.lgx{display:grid;grid-template-columns:1.15fr 1fr;min-height:100vh;background:#1B5E20}
+.lpx{padding:52px 64px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(rgba(20,69,26,.93),rgba(20,69,26,.96)),url(/gedung.jpg) center/cover}
+.brx{display:flex;align-items:center;gap:14px}.brx img{width:64px}.brx b{font-size:18px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:1.2;display:block}.brx small{display:block;font-weight:700;font-size:12px;color:#FFC107;letter-spacing:.06em}
+.lpx h1{font-size:62px;line-height:1.02;font-weight:800;letter-spacing:-.03em;margin:0 0 30px;text-transform:uppercase}.lpx h1 em{font-style:normal;color:#FFC107}
+.ptx{display:flex;gap:14px;align-items:center;font-weight:700;font-size:16px;margin-bottom:14px}.ptx i{width:14px;height:14px;background:#FFC107;flex:none}
+.rpx{background:#EAF0E7;display:flex;align-items:center;justify-content:center;padding:48px}
+.bxx{width:100%;max-width:420px;background:#fff;border:3px solid #14451A;border-top:10px solid #FFC107;border-radius:8px;padding:34px;box-shadow:8px 8px 0 #14451A}
+.bxx img{width:52px;margin-bottom:14px}.bxx h2{font-size:34px;font-weight:800;margin:0 0 4px;letter-spacing:-.02em;color:#14451A;text-transform:uppercase}.bxx p{margin:0;color:#4a5e47;font-weight:500}
+.bxx label{display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin:20px 0 7px;color:#2f4a2c}
+.bxx input{width:100%;box-sizing:border-box;padding:14px;border:2px solid #14451A;border-radius:6px;font:inherit;font-weight:600;font-size:15px}
+.gox{width:100%;margin-top:28px;padding:16px;background:#FFC107;color:#14451A;border:2px solid #14451A;border-radius:6px;font:inherit;font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 0 #14451A}
+.gox:disabled{opacity:.6;cursor:wait}
+@media(max-width:820px){.lgx{grid-template-columns:1fr}.lpx{padding:32px}.lpx h1{font-size:36px}.rpx{padding:24px}}

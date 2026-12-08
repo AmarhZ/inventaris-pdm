@@ -20,6 +20,7 @@ export default async function Persetujuan() {
   return (
     <>
       <PageTop title="Persetujuan" subtitle="Pengajuan mutasi dan request barang dari pengguna" />
+      <div className="note">Menyetujui mutasi akan langsung memindahkan lokasi barang ke lokasi tujuan.</div>
       <div className="card" style={{ marginBottom: 16 }}><h2>Pengajuan Mutasi ({mutasi.filter((m) => m.status === 'pending').length} menunggu)</h2><div className="sc"><table>
         <thead><tr><th>Tanggal</th><th>Barang</th><th>Dari → Ke</th><th>Alasan</th><th>Pengaju</th><th>Status</th><th>Aksi</th></tr></thead>
         <tbody>{mutasi.length ? mutasi.map((m) => (

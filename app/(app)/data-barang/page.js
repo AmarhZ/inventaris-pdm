@@ -11,9 +11,9 @@ export default async function DataBarang({ searchParams }) {
   const sf = show === 'active' ? 'aktif' : show === 'inactive' ? 'tidak_aktif' : '';
   const like = `%${q}%`;
   const [rows, [c]] = await Promise.all([
-    sql`SELECT id, kode_barang, nama_barang, kategori, jumlah, unit, harga, kondisi, status FROM barang
+    sql`SELECT b.id, b.kode_barang, b.nama_barang, b.kategori, b.jumlah, b.unit, b.harga, b.kondisi, b.status, l.nama AS lokasi FROM barang b LEFT JOIN lokasi l ON l.id = b.lokasi_id
         WHERE (${sf} = '' OR status = ${sf}) AND (${q} = '' OR nama_barang ILIKE ${like} OR kode_barang ILIKE ${like} OR vendor ILIKE ${like})
-        AND (${kat} = '' OR kategori = ${kat}) AND (${kon} = '' OR kondisi = ${kon}) ORDER BY created_at DESC`,
+        AND (${kat} = '' OR kategori = ${kat}) AND (${kon} = '' OR kondisi = ${kon}) ORDER BY b.created_at DESC`,
     sql`SELECT COUNT(*) FILTER (WHERE status='aktif')::int AS a, COUNT(*) FILTER (WHERE status='tidak_aktif')::int AS n, COUNT(*)::int AS t FROM barang`,
   ]);
   const s = await getSession();
@@ -31,15 +31,15 @@ export default async function DataBarang({ searchParams }) {
         </form>
         <div className="tabs">{tabs.map(([k, l]) => <Link key={k} href={`/data-barang?show=${k}`} className={show === k ? 'on' : ''}>{l}</Link>)}</div>
         <div className="sc"><table>
-          <thead><tr><th>Kode</th><th>Nama Barang</th><th>Kategori</th><th>Jumlah</th><th>Harga</th><th>Kondisi</th><th>Aksi</th></tr></thead>
+          <thead><tr><th>Kode</th><th>Nama Barang</th><th>Kategori</th><th>Jumlah</th><th>Harga</th><th>Lokasi</th><th>Kondisi</th><th>Aksi</th></tr></thead>
           <tbody>{rows.length ? rows.map((r) => (
             <tr key={r.id}>
               <td><b>{r.kode_barang}</b>{r.status !== 'aktif' && <> <span className="b d">Nonaktif</span></>}</td>
               <td>{r.nama_barang}</td><td>{r.kategori}</td><td>{r.jumlah} {r.unit}</td><td>{rp(r.harga)}</td>
-              <td><span className={`b ${badge(r.kondisi)}`}>{cap(r.kondisi)}</span></td>
+              <td>{r.lokasi || '-'}</td><td><span className={`b ${badge(r.kondisi)}`}>{cap(r.kondisi)}</span></td>
               <td><Link className="btn o" style={{ padding: '6px 12px' }} href={`/data-barang/${r.id}`}>Detail</Link></td>
             </tr>
-          )) : <tr><td colSpan={7} style={{ textAlign: 'center', color: '#5c6b5c' }}>Tidak ada data barang</td></tr>}</tbody>
+          )) : <tr><td colSpan={8} style={{ textAlign: 'center', color: '#5c6b5c' }}>Tidak ada data barang</td></tr>}</tbody>
         </table></div>
       </div>
     </>

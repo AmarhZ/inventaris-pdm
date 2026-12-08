@@ -1,5 +1,7 @@
 import { sql } from '@/lib/db';
+import Link from 'next/link';
 import PageTop from '@/components/PageTop';
+import { getSession, isAdmin } from '@/lib/session';
 export const dynamic = 'force-dynamic';
 const rp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 const waktu = (d) => new Date(d).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' });
@@ -14,6 +16,8 @@ function Bars({ data, colors }) {
   );
 }
 export default async function Dashboard() {
+  const admin = isAdmin(await getSession());
+  const [pend] = admin ? await sql`SELECT (SELECT COUNT(*) FROM mutasi WHERE status='pending')::int AS m, (SELECT COUNT(*) FROM request_barang WHERE status='pending')::int AS r` : [{ m: 0, r: 0 }];
   const [[st], kondisi, kategori, logs] = await Promise.all([
     sql`SELECT COUNT(*)::int AS total, COUNT(DISTINCT kategori)::int AS kat, COALESCE(SUM(harga*jumlah),0) AS nilai,
         COUNT(*) FILTER (WHERE kondisi IN ('rusak ringan','rusak berat','rusak'))::int AS rusak FROM barang WHERE status='aktif'`,
@@ -27,6 +31,7 @@ export default async function Dashboard() {
   return (
     <>
       <PageTop title="Dashboard" subtitle="Ringkasan aset Lazismu PDM Banyumas" />
+      {pend.m + pend.r > 0 && <div className="banner"><span>{pend.m + pend.r} pengajuan menunggu persetujuan: {pend.m} mutasi dan {pend.r} request barang</span><Link className="btn" href="/persetujuan">Tinjau</Link></div>}
       <div className="st">{cards.map(([c, l, v]) => (
         <div className="card" key={l} style={{ display: 'flex', gap: 14, alignItems: 'center' }}><div className="ic" style={{ background: c }} /><div><small>{l}</small><b>{v}</b></div></div>
       ))}</div>

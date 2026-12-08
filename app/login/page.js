@@ -4,27 +4,26 @@ import { login } from './actions';
 export default function LoginPage() {
   const [state, action, pending] = useActionState(login, null);
   return (
-    <div className="lg">
-      <section className="lp">
+    <div className="lgx">
+      <section className="lpx">
+        <div className="brx"><img src="/logo-putih.png" alt="Logo Muhammadiyah" /><div><b>Aset Lazismu</b><small>PDM BANYUMAS</small></div></div>
         <div>
-          <img src="/logo-putih.png" alt="Logo Muhammadiyah" style={{ width: 72, marginBottom: 20 }} />
-          <div className="chip" />
-          <h1>Kelola aset organisasi dengan rapi.</h1>
-          <p>Sistem inventaris Lazismu PDM Banyumas: catat, pindai QR, dan laporkan kondisi barang dalam satu tempat.</p>
+          <h1>Aset tercatat.<br /><em>Kondisi terpantau.</em></h1>
+          <div className="ptx"><i />Kode barang otomatis dan QR siap cetak</div>
+          <div className="ptx"><i />Scan di lokasi, status langsung diperbarui</div>
+          <div className="ptx"><i />Laporan siap ekspor dan cetak</div>
         </div>
-        <small>Lazismu PDM Banyumas</small>
+        <small style={{ fontWeight: 600, opacity: 0.8 }}>Sistem Inventaris Lazismu PDM Banyumas</small>
       </section>
-      <section className="rp">
-        <form className="fm" action={action}>
-          <img src="/logo-hijau.png" alt="Logo" style={{ width: 56, marginBottom: 16 }} />
+      <section className="rpx">
+        <form className="bxx" action={action}>
+          <img src="/logo-hijau.png" alt="Logo" />
           <h2>Masuk</h2>
-          <p style={{ color: '#5c6b5c', margin: 0 }}>Gunakan akun yang diberikan admin.</p>
+          <p>Gunakan akun yang diberikan admin.</p>
           {state?.error && <div className="alert-err">{state.error}</div>}
           <label htmlFor="u">Username</label><input id="u" name="username" type="text" required />
           <label htmlFor="p">Password</label><input id="p" name="password" type="password" required />
-          <button className="btn" disabled={pending} style={{ width: '100%', marginTop: 24, padding: 14, fontSize: 15, cursor: 'pointer' }}>
-            {pending ? 'Memproses...' : 'Masuk'}
-          </button>
+          <button className="gox" disabled={pending}>{pending ? 'Memproses...' : 'Masuk'}</button>
         </form>
       </section>
     </div>

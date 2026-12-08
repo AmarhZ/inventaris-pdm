@@ -15,5 +15,6 @@ const items = [
  ['PDM-0004','Printer Epson L3150','Elektronik','2024-03-05','Unit',3,'PT. Sinar Komputer',2800000,'rusak ringan','Tinta sering macet'],
  ['PDM-0005','Gelas Keramik','Pecah belah','2024-01-30','Lusin',5,'CV. Keramik Indah',250000,'baik','Untuk ruang meeting']];
 for (const i of items) await sql`INSERT INTO barang (kode_barang,nama_barang,kategori,tanggal_pembelian,unit,jumlah,vendor,harga,kondisi,detail) VALUES (${i[0]},${i[1]},${i[2]},${i[3]},${i[4]},${i[5]},${i[6]},${i[7]},${i[8]},${i[9]}) ON CONFLICT (kode_barang) DO NOTHING`;
+await sql`UPDATE barang SET lokasi_id = (SELECT id FROM lokasi WHERE nama = 'Kantor PDM') WHERE lokasi_id IS NULL`;
 await sql`INSERT INTO log_barang (barang_id,username,action,keterangan) SELECT b.id,'sistem','CREATE','Barang baru ditambahkan' FROM barang b WHERE NOT EXISTS (SELECT 1 FROM log_barang)`;
 console.log('Seed data barang selesai.');

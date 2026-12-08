@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { jwtVerify } from 'jose';
-const ADMIN_ONLY = ['/data-barang', '/laporan', '/akun', '/persetujuan'];
+const ADMIN_ONLY = ['/data-barang', '/laporan', '/akun', '/persetujuan', '/lokasi'];
 export async function middleware(req) {
   const { pathname } = req.nextUrl;
   let s = null;

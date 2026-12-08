@@ -12,11 +12,12 @@ export default async function Laporan({ searchParams }) {
   const sum = (k) => data.reduce((a, r) => a + Number(r[k] || 0), 0);
   const stats = {
     kategori: [['Total Kategori', data.length], ['Total Barang', sum('jumlah_barang')], ['Total Unit', sum('total_unit')], ['Total Nilai', rp(sum('total_nilai'))]],
+    lokasi: [['Total Lokasi', data.length], ['Total Barang', sum('jumlah_barang')], ['Total Unit', sum('total_unit')], ['Total Nilai', rp(sum('total_nilai'))]],
     rusak: [['Barang Rusak', data.length], ['Total Unit', sum('jumlah')], ['Total Nilai', rp(data.reduce((a, r) => a + r.harga * r.jumlah, 0))]],
     perolehan: [[`Total Barang ${p.tahun}`, sum('jumlah_barang')], [`Total Nilai ${p.tahun}`, rp(sum('total_nilai'))]],
     mutasi: [['Total Mutasi', data.length], ['Menunggu', data.filter((r) => r.status === 'pending').length], ['Disetujui', data.filter((r) => r.status === 'disetujui').length], ['Ditolak', data.filter((r) => r.status === 'ditolak').length]],
   }[p.type];
-  const chart = p.type === 'kategori' ? data.map((r) => ({ l: r.kategori, v: r.total_nilai })) : p.type === 'perolehan' ? data.map((r, i) => ({ l: BULAN[i].slice(0, 3), v: r.total_nilai })) : null;
+  const chart = p.type === 'kategori' ? data.map((r) => ({ l: r.kategori, v: r.total_nilai })) : p.type === 'lokasi' ? data.map((r) => ({ l: r.lokasi, v: r.total_nilai })) : p.type === 'perolehan' ? data.map((r, i) => ({ l: BULAN[i].slice(0, 3), v: r.total_nilai })) : null;
   const max = chart ? Math.max(1, ...chart.map((c) => c.v)) : 1;
   const qs = new URLSearchParams({ type: p.type, tahun: p.tahun, kategori: p.kategori, kondisi: p.kondisi }).toString();
   const years = Array.from({ length: 6 }, (_, i) => new Date().getFullYear() - i);

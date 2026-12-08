@@ -8,7 +8,7 @@ const F = ({ v, name, label, type = 'text', req, ...p }) => (
 const S = ({ v, name, label, opts }) => (
   <div className="fg"><label>{label} *</label><select name={name} required defaultValue={v[name] ?? opts[0]}>{opts.map((o) => <option key={o} value={o}>{cap(o)}</option>)}</select></div>
 );
-export default function BarangForm({ action, barang = {}, label }) {
+export default function BarangForm({ action, barang = {}, label, lokasi = [] }) {
   const [state, formAction, pending] = useActionState(action, null);
   const v = state?.values || barang;
   return (
@@ -27,6 +27,7 @@ export default function BarangForm({ action, barang = {}, label }) {
           <F v={v} name="vendor" label="Vendor / Supplier" />
           <F v={v} name="harga" label="Harga satuan (Rp)" type="number" min={0} req defaultValue={v.harga ? Math.round(v.harga) : ''} />
           <S v={v} name="kondisi" label="Kondisi" opts={KONDISI} />
+          <div className="fg"><label>Lokasi *</label><select name="lokasi_id" required defaultValue={String(v.lokasi_id ?? '')}><option value="">Pilih lokasi</option>{lokasi.map((l) => <option key={l.id} value={l.id}>{l.nama}</option>)}</select></div>
           {barang.kode_barang && <div className="fg"><label>Kode Barang</label><input value={barang.kode_barang} readOnly /></div>}
         </div>
       </div>

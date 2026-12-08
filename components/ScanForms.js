@@ -12,11 +12,14 @@ export function StatusForm({ action, options, current }) {
     </form>
   );
 }
-export function MutasiForm({ action }) {
+export function MutasiForm({ action, dari, opsi }) {
   const [st, fa, p] = useActionState(action, null);
   return (
-    <form action={fa}><Msg s={st} />
-      <div className="g2"><div className="fg"><label>Dari Lokasi *</label><input name="dari_lokasi" required /></div><div className="fg"><label>Ke Lokasi *</label><input name="ke_lokasi" required /></div></div>
+    <form action={fa} key={st?.ok || 'm'}><Msg s={st} />
+      <div className="g2">
+        <div className="fg"><label>Lokasi Saat Ini</label><input value={dari} readOnly style={{ background: '#EEF3EC' }} /></div>
+        <div className="fg"><label>Pindah Ke *</label><select name="ke_lokasi_id" required defaultValue=""><option value="" disabled>Pilih lokasi</option>{opsi.map((l) => <option key={l.id} value={l.id}>{l.nama}</option>)}</select></div>
+      </div>
       <div className="fg"><label>Alasan *</label><textarea name="alasan" rows={2} required /></div>
       <button className="btn o" disabled={p}>{p ? 'Mengirim...' : 'Ajukan Mutasi'}</button>
     </form>

@@ -7,6 +7,9 @@
 4. `npm install`, lalu `npm run seed` (membuat akun super admin dari `SEED_*` dan data barang contoh). Akun lain dibuat dari menu Kelola Akun.
 5. `npm run dev`, buka http://localhost:3000.
 
+## Database yang sudah dibuat dari versi lama
+Jalankan `migration-004.sql` sekali di Neon SQL Editor (menambah tabel `lokasi` dan kolom lokasi di barang & mutasi). Database baru cukup memakai `schema.sql`.
+
 ## Deploy ke Vercel
 Push ke GitHub, import di Vercel, isi env `DATABASE_URL` dan `AUTH_SECRET`, lalu Deploy.
 

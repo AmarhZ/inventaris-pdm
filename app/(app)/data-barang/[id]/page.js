@@ -17,7 +17,7 @@ export default async function Detail({ params }) {
     sql`SELECT action, keterangan, username, created_at FROM log_barang WHERE barang_id = ${b.id} ORDER BY created_at DESC LIMIT 10`,
     getSession(),
   ]);
-  const rows = [['Nama', <b key="n">{b.nama_barang}</b>], ['Kategori', b.kategori], ['Tgl Pembelian', tgl(b.tgl)], ['Jumlah', `${b.jumlah} ${b.unit}`],
+  const rows = [['Nama', <b key="n">{b.nama_barang}</b>], ['Kategori', b.kategori], ['Tgl Pembelian', tgl(b.tgl)], ['Jumlah', `${b.jumlah} ${b.unit}`], ['Lokasi', b.lokasi || 'Belum diatur'],
     ['Vendor', b.vendor || '-'], ['Harga', rp(b.harga)], ['Total Nilai', rp(b.harga * b.jumlah)],
     ['Kondisi', <span key="k" className={`b ${badge(b.kondisi)}`}>{cap(b.kondisi)}</span>],
     ['Status', <span key="s" className={`b ${b.status === 'aktif' ? 's' : 'd'}`}>{b.status === 'aktif' ? 'Aktif' : 'Nonaktif'}</span>],
