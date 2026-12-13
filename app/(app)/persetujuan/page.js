@@ -1,5 +1,6 @@
 import { sql } from '@/lib/db';
 import PageTop from '@/components/PageTop';
+import EmptyState from '@/components/EmptyState';
 import ConfirmForm from '@/components/ConfirmForm';
 import { STATUS_BADGE, cap, waktu } from '@/lib/barang';
 import { setMutasi, setRequest } from './actions';
@@ -26,14 +27,14 @@ export default async function Persetujuan() {
         <tbody>{mutasi.length ? mutasi.map((m) => (
           <tr key={m.id}><td>{waktu(m.created_at)}</td><td><b>{m.kode_barang}</b><br />{m.nama_barang}</td><td>{m.dari_lokasi} → {m.ke_lokasi}</td><td>{m.alasan}</td><td>{m.username}</td><td><St v={m.status} /></td>
             <td>{m.status === 'pending' ? <Btns id={m.id} action={setMutasi} /> : '-'}</td></tr>
-        )) : <tr><td colSpan={7} style={{ textAlign: 'center', color: '#5c6b5c' }}>Belum ada pengajuan mutasi</td></tr>}</tbody>
+        )) : <tr><td colSpan={7}><EmptyState title="Belum ada pengajuan mutasi" text="Pengajuan dari pengguna akan muncul di sini." /></td></tr>}</tbody>
       </table></div></div>
       <div className="card"><h2>Request Barang ({request.filter((r) => r.status === 'pending').length} menunggu)</h2><div className="sc"><table>
         <thead><tr><th>Tanggal</th><th>Barang</th><th>Kategori</th><th>Jumlah</th><th>Alasan</th><th>Pengaju</th><th>Status</th><th>Aksi</th></tr></thead>
         <tbody>{request.length ? request.map((r) => (
           <tr key={r.id}><td>{waktu(r.created_at)}</td><td>{r.nama_barang}</td><td>{r.kategori}</td><td>{r.jumlah}</td><td>{r.alasan}</td><td>{r.username}</td><td><St v={r.status} /></td>
             <td>{r.status === 'pending' ? <Btns id={r.id} action={setRequest} /> : '-'}</td></tr>
-        )) : <tr><td colSpan={8} style={{ textAlign: 'center', color: '#5c6b5c' }}>Belum ada request barang</td></tr>}</tbody>
+        )) : <tr><td colSpan={8}><EmptyState title="Belum ada request barang" text="Pengajuan dari pengguna akan muncul di sini." /></td></tr>}</tbody>
       </table></div></div>
     </>
   );

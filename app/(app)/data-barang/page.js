@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { sql } from '@/lib/db';
 import PageTop from '@/components/PageTop';
+import EmptyState from '@/components/EmptyState';
 import { getSession } from '@/lib/session';
 import { KATEGORI, KONDISI, badge, cap, rp } from '@/lib/barang';
 export const dynamic = 'force-dynamic';
@@ -39,7 +40,7 @@ export default async function DataBarang({ searchParams }) {
               <td>{r.lokasi || '-'}</td><td><span className={`b ${badge(r.kondisi)}`}>{cap(r.kondisi)}</span></td>
               <td><Link className="btn o" style={{ padding: '6px 12px' }} href={`/data-barang/${r.id}`}>Detail</Link></td>
             </tr>
-          )) : <tr><td colSpan={8} style={{ textAlign: 'center', color: '#5c6b5c' }}>Tidak ada data barang</td></tr>}</tbody>
+          )) : <tr><td colSpan={8}><EmptyState title="Tidak ada data barang" text="Ubah filter pencarian atau tambahkan barang baru." href="/data-barang/baru" action="Tambah Barang" /></td></tr>}</tbody>
         </table></div>
       </div>
     </>

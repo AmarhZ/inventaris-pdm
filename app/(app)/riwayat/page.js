@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { sql } from '@/lib/db';
 import PageTop from '@/components/PageTop';
+import EmptyState from '@/components/EmptyState';
 import { getSession, isAdmin } from '@/lib/session';
 import { AKSI, AKSI_BADGE, parseRiwayat, queryRiwayat } from '@/lib/riwayat';
 import { waktu } from '@/lib/barang';
@@ -27,7 +28,7 @@ export default async function Riwayat({ searchParams }) {
           <thead><tr><th>Waktu</th><th>User</th><th>Aksi</th><th>Barang</th><th>Keterangan</th></tr></thead>
           <tbody>{rows.length ? rows.map((r) => (
             <tr key={r.id}><td>{waktu(r.created_at)}</td><td>{r.username}</td><td><span className={`b ${AKSI_BADGE(r.action)}`}>{r.action}</span></td><td>{r.nama_barang || '-'}</td><td>{r.keterangan}</td></tr>
-          )) : <tr><td colSpan={5} style={{ textAlign: 'center', color: '#5c6b5c' }}>Tidak ada catatan untuk filter ini</td></tr>}</tbody>
+          )) : <tr><td colSpan={5}><EmptyState title="Tidak ada catatan untuk filter ini" text="Coba ubah rentang tanggal, aksi, atau barang." /></td></tr>}</tbody>
         </table></div>
         {pages > 1 && <div className="pager">
           {p.page > 1 && <Link className="btn o" href={`/riwayat?${qs(p.page - 1)}`}>‹</Link>}
