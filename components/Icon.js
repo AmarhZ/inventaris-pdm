@@ -12,6 +12,12 @@ const P = {
   wallet: 'M20 7H5a2 2 0 0 1 0-4h13v4zM3 5v14a2 2 0 0 0 2 2h15V7M16 14h.01',
   alert: 'M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01',
   plus: 'M12 5v14M5 12h14',
+  laptop: 'M4 6h16v10H4zM2 20h20',
+  chair: 'M6 20v-6M18 20v-6M5 14h14v-4a3 3 0 0 0-3-3H8a3 3 0 0 0-3 3z',
+  car: 'M5 17h14M6 17l1.5-6h9L18 17M7 17v2M17 17v2M8 14h.01M16 14h.01',
+  cup: 'M6 3h12l-1 15a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3zM6 9h12',
+  broom: 'M12 3v8M8 11h8l1 10H7zM9.5 15v3M12 15v3M14.5 15v3',
+  bulb: 'M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z',
 };
 export default function Icon({ name, size = 18 }) {
   return (
