@@ -13,6 +13,7 @@ export default async function Laporan({ searchParams }) {
   const stats = {
     kategori: [['Total Kategori', data.length], ['Total Barang', sum('jumlah_barang')], ['Total Unit', sum('total_unit')], ['Total Nilai', rp(sum('total_nilai'))]],
     lokasi: [['Total Lokasi', data.length], ['Total Barang', sum('jumlah_barang')], ['Total Unit', sum('total_unit')], ['Total Nilai', rp(sum('total_nilai'))]],
+    peminjaman: [['Total Peminjaman', data.length], ['Masih Dipinjam', data.filter((r) => r.status !== 'Dikembalikan').length], ['Terlambat', data.filter((r) => r.status === 'Terlambat').length], ['Dikembalikan', data.filter((r) => r.status === 'Dikembalikan').length]],
     rusak: [['Barang Rusak', data.length], ['Total Unit', sum('jumlah')], ['Total Nilai', rp(data.reduce((a, r) => a + r.harga * r.jumlah, 0))]],
     perolehan: [[`Total Barang ${p.tahun}`, sum('jumlah_barang')], [`Total Nilai ${p.tahun}`, rp(sum('total_nilai'))]],
     mutasi: [['Total Mutasi', data.length], ['Menunggu', data.filter((r) => r.status === 'pending').length], ['Disetujui', data.filter((r) => r.status === 'disetujui').length], ['Ditolak', data.filter((r) => r.status === 'ditolak').length]],
@@ -21,7 +22,7 @@ export default async function Laporan({ searchParams }) {
   const max = chart ? Math.max(1, ...chart.map((c) => c.v)) : 1;
   const qs = new URLSearchParams({ type: p.type, tahun: p.tahun, kategori: p.kategori, kondisi: p.kondisi }).toString();
   const years = Array.from({ length: 6 }, (_, i) => new Date().getFullYear() - i);
-  const showKat = p.type !== 'mutasi', showKon = p.type === 'kategori' || p.type === 'rusak', showYear = p.type === 'perolehan' || p.type === 'mutasi';
+  const showKat = !['mutasi', 'peminjaman'].includes(p.type), showKon = p.type === 'kategori' || p.type === 'rusak', showYear = ['perolehan', 'mutasi', 'peminjaman'].includes(p.type);
   return (
     <>
       <PageTop title="Laporan Inventaris" subtitle="Buat, cetak, dan ekspor laporan">

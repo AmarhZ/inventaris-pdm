@@ -4,7 +4,7 @@ import PageTop from '@/components/PageTop';
 import Icon from '@/components/Icon';
 import CountUp from '@/components/CountUp';
 import { getSession, isAdmin } from '@/lib/session';
-import { badge, cap } from '@/lib/barang';
+import { badge, cap, tgl } from '@/lib/barang';
 export const dynamic = 'force-dynamic';
 const waktu = (d) => new Date(d).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' });
 const KAT = { Elektronik: ['#2196F3', 'laptop'], Mebler: ['#8D6E63', 'chair'], Kendaraan: ['#FF7043', 'car'], 'Pecah belah': ['#9C27B0', 'cup'], Kebersihan: ['#26A69A', 'broom'] };
@@ -54,9 +54,10 @@ function Tren({ data }) {
 export default async function Dashboard() {
   const s = await getSession();
   const admin = isAdmin(s);
+  const own = admin ? '' : s.username;
   const cy = new Date().getFullYear();
   const [pend] = admin ? await sql`SELECT (SELECT COUNT(*) FROM mutasi WHERE status='pending')::int AS m, (SELECT COUNT(*) FROM request_barang WHERE status='pending')::int AS r` : [{ m: 0, r: 0 }];
-  const [[st], kondisi, kategori, lokasi, perhatian, terbaru, tren, logs] = await Promise.all([
+  const [[st], kondisi, kategori, lokasi, perhatian, terbaru, tren, logs, pinjamList, [pj], opnameRun] = await Promise.all([
     sql`SELECT COUNT(*)::int AS total, COUNT(DISTINCT kategori)::int AS kat, COALESCE(SUM(harga*jumlah),0)::float AS nilai,
         COUNT(*) FILTER (WHERE kondisi IN ('rusak ringan','rusak berat','rusak'))::int AS rusak, COUNT(*) FILTER (WHERE kondisi IN ('baik','aktif'))::int AS sehat FROM barang WHERE status='aktif'`,
     sql`SELECT kondisi AS label, COUNT(*)::int AS n FROM barang WHERE status='aktif' GROUP BY kondisi ORDER BY n DESC`,
@@ -67,22 +68,27 @@ export default async function Dashboard() {
     sql`SELECT b.id, b.kode_barang, b.nama_barang, b.kategori, l.nama AS lokasi, b.created_at FROM barang b LEFT JOIN lokasi l ON l.id=b.lokasi_id WHERE b.status='aktif' ORDER BY b.created_at DESC, b.id DESC LIMIT 5`,
     sql`SELECT EXTRACT(YEAR FROM tanggal_pembelian)::int AS y, COALESCE(SUM(harga*jumlah),0)::float AS v FROM barang WHERE status='aktif' GROUP BY 1`,
     sql`SELECT l.action, l.created_at, l.username, b.nama_barang FROM log_barang l LEFT JOIN barang b ON b.id=l.barang_id ORDER BY l.created_at DESC LIMIT 10`,
+    sql`SELECT p.id, p.peminjam, p.jumlah, to_char(p.tenggat, 'YYYY-MM-DD') AS tenggat, ((now() AT TIME ZONE 'Asia/Jakarta')::date - p.tenggat) AS telat, b.nama_barang FROM peminjaman p JOIN barang b ON b.id = p.barang_id
+        WHERE p.tgl_kembali IS NULL AND (${own} = '' OR p.dicatat_oleh = ${own}) ORDER BY p.tenggat, p.id LIMIT 5`,
+    sql`SELECT COUNT(*)::int AS n, COUNT(*) FILTER (WHERE tenggat < (now() AT TIME ZONE 'Asia/Jakarta')::date)::int AS telat FROM peminjaman WHERE tgl_kembali IS NULL AND (${own} = '' OR dicatat_oleh = ${own})`,
+    sql`SELECT o.id, o.nama, COUNT(i.id) FILTER (WHERE i.status <> 'salah_lokasi')::int AS total, COUNT(*) FILTER (WHERE i.status = 'ditemukan')::int AS ok FROM opname o LEFT JOIN opname_item i ON i.opname_id = o.id WHERE o.status = 'berjalan' GROUP BY o.id ORDER BY o.created_at DESC LIMIT 3`,
   ]);
   const years = Array.from({ length: 5 }, (_, i) => cy - 4 + i).map((y) => ({ y, v: tren.find((t) => t.y === y)?.v || 0 }));
   const pct = st.total ? Math.round((st.sehat / st.total) * 100) : 0;
   const maxLok = Math.max(1, ...lokasi.map((l) => l.n));
   const cards = [['#4CAF50', 'Total Barang', st.total, '', 'box'], ['#FFC107', 'Total Kategori', st.kat, '', 'tag'], ['#2196F3', 'Total Nilai Aset', st.nilai, 'Rp ', 'wallet'], ['#dc3545', 'Barang Rusak', st.rusak, '', 'alert']];
   const aksi = admin ? [['/data-barang/baru', 'Tambah Barang', 'plus'], ['/scan-barang', 'Scan QR', 'scan'], ['/laporan', 'Laporan', 'chart'], ['/persetujuan', 'Persetujuan', 'check']] : [['/scan-barang', 'Scan QR', 'scan'], ['/riwayat', 'Riwayat Saya', 'history']];
-  const tgl = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
+  const tglHero = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
   const tip = TIPS[Math.floor(Math.random() * TIPS.length)];
   return (
     <>
       <PageTop title="Dashboard" subtitle="Ringkasan aset Lazismu PDM Banyumas" />
       <section className="hero">
-        <div><small>{tgl}</small><h2>{sapaan()}, {s.username}!</h2><p>{st.total} barang aktif tercatat{st.rusak > 0 ? `, ${st.rusak} perlu perhatian.` : ', semuanya dalam kondisi baik.'}</p></div>
-        <div className="hero-chips"><span><b>{pct}%</b> kondisi baik</span><span><b>{st.kat}</b> kategori</span><span><b>{st.rusak}</b> rusak</span></div>
+        <div><small>{tglHero}</small><h2>{sapaan()}, {s.username}!</h2><p>{st.total} barang aktif tercatat{st.rusak > 0 ? `, ${st.rusak} perlu perhatian.` : ', semuanya dalam kondisi baik.'}</p></div>
+        <div className="hero-chips"><span><b>{pct}%</b> kondisi baik</span><span><b>{st.kat}</b> kategori</span><span><b>{st.rusak}</b> rusak</span><span><b>{pj.n}</b> dipinjam</span></div>
       </section>
       {pend.m + pend.r > 0 && <div className="banner"><span>{pend.m + pend.r} pengajuan menunggu persetujuan: {pend.m} mutasi dan {pend.r} request barang</span><Link className="btn" href="/persetujuan">Tinjau</Link></div>}
+      {pj.telat > 0 && <div className="banner danger"><span>{pj.telat} peminjaman melewati tenggat dan belum dikembalikan</span><Link className="btn" href="/peminjaman?tab=terlambat">Lihat</Link></div>}
       <div className="st">{cards.map(([c, l, v, pre, ic]) => (
         <div className="card" key={l} style={{ display: 'flex', gap: 14, alignItems: 'center' }}><div className="ic" style={{ background: c }}><Icon name={ic} size={22} /></div><div><small>{l}</small><b><CountUp value={v} prefix={pre} /></b></div></div>
       ))}</div>
@@ -106,6 +112,17 @@ export default async function Dashboard() {
             <span><b>{b.nama_barang}</b><small>{b.kode_barang} · {b.lokasi || 'Belum diatur'}</small></span><small style={{ marginLeft: 'auto' }}>{new Date(b.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}</small>
           </Link>
         )) : <p>Belum ada barang.</p>}</div>
+      </div>
+      <div className="wg">
+        <div className="card"><h2>{admin ? 'Sedang Dipinjam' : 'Pinjaman Saya'}</h2>{pinjamList.length ? pinjamList.map((p) => (
+          <Link className="li" key={p.id} href="/peminjaman"><span className="ci" style={{ background: '#2E7D32' }}><Icon name="loan" size={18} /></span>
+            <span><b>{p.nama_barang}</b><small>{p.peminjam} · {p.jumlah} unit · tenggat {tgl(p.tenggat)}</small></span>
+            {p.telat > 0 ? <span className="b d">Terlambat {p.telat} hari</span> : p.telat === 0 ? <span className="b w">Hari ini</span> : <span className="b s">{-p.telat} hari lagi</span>}</Link>
+        )) : <div className="allgood"><Icon name="check" size={26} /><span>Tidak ada peminjaman aktif.</span></div>}</div>
+        <div className="card"><h2>Stok Opname Berjalan</h2>{opnameRun.length ? opnameRun.map((o) => (
+          <Link className="li" key={o.id} href={`/opname/${o.id}`}><span className="ci" style={{ background: '#2E7D32' }}><Icon name="clip" size={18} /></span>
+            <span><b>{o.nama}</b><small>{o.ok} dari {o.total} ditemukan</small></span><span className="b w">{o.total ? Math.round((o.ok / o.total) * 100) : 0}%</span></Link>
+        )) : <p style={{ color: '#5c6b5c', fontWeight: 600 }}>Tidak ada sesi opname yang berjalan.</p>}</div>
       </div>
       <div className="wg">
         <div className="card"><h2>Nilai Perolehan Aset per Tahun</h2><Tren data={years} /></div>

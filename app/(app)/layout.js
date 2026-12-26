@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import { getSession, isAdmin } from '@/lib/session';
-import { countPending } from '@/lib/barang.server';
+import { countPending, countTerlambat } from '@/lib/barang.server';
 import Sidebar from '@/components/Sidebar';
 export default async function AppLayout({ children }) {
   const s = await getSession();
@@ -8,7 +8,7 @@ export default async function AppLayout({ children }) {
   const admin = isAdmin(s);
   return (
     <div className="app">
-      <Sidebar admin={admin} pending={admin ? await countPending() : 0} />
+      <Sidebar admin={admin} pending={admin ? await countPending() : 0} terlambat={await countTerlambat(s, admin)} />
       <div className="main">{children}</div>
     </div>
   );

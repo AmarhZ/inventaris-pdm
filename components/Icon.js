@@ -17,6 +17,9 @@ const P = {
   car: 'M5 17h14M6 17l1.5-6h9L18 17M7 17v2M17 17v2M8 14h.01M16 14h.01',
   cup: 'M6 3h12l-1 15a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3zM6 9h12',
   broom: 'M12 3v8M8 11h8l1 10H7zM9.5 15v3M12 15v3M14.5 15v3',
+  loan: 'M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3',
+  clip: 'M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 3h6v4H9zM9 14l2 2 4-4',
+  clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',
   bulb: 'M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z',
 };
 export default function Icon({ name, size = 18 }) {

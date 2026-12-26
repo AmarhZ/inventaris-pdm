@@ -10,6 +10,9 @@
 ## Database yang sudah dibuat dari versi lama
 Jalankan `migration-004.sql` sekali di Neon SQL Editor (menambah tabel `lokasi` dan kolom lokasi di barang & mutasi). Database baru cukup memakai `schema.sql`.
 
+## Peminjaman dan Stok Opname
+Database lama: jalankan `migration-005.sql` sekali (tabel `peminjaman`, `opname`, `opname_item`).
+
 ## Deploy ke Vercel
 Push ke GitHub, import di Vercel, isi env `DATABASE_URL` dan `AUTH_SECRET`, lalu Deploy.
 

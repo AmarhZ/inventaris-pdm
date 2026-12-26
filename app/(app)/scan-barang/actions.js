@@ -10,13 +10,13 @@ async function needSession() {
   if (!s) throw new Error('Belum login');
   return s;
 }
-const USER_STATUS = ['dipinjam', 'aktif', 'rusak'];
+const USER_STATUS = ['aktif', 'rusak']; // 'dipinjam' kini dicatat lewat modul Peminjaman
 
 export async function updateStatus(barangId, _prev, fd) {
   const s = await needSession();
   const status = String(fd.get('status') || '');
   const ket = String(fd.get('keterangan') || '').trim();
-  const allowed = isAdmin(s) ? KONDISI : USER_STATUS;
+  const allowed = isAdmin(s) ? KONDISI.filter((k) => k !== 'dipinjam') : USER_STATUS;
   if (!allowed.includes(status)) return { error: 'Status tidak diizinkan untuk akun Anda' };
   const r = await sql`UPDATE barang SET kondisi=${status}, updated_at=now() WHERE id=${barangId} AND status='aktif' RETURNING id`;
   if (!r.length) return { error: 'Barang tidak ditemukan atau nonaktif' };

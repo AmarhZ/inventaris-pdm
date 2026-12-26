@@ -26,7 +26,7 @@ export default function BarangForm({ action, barang = {}, label, lokasi = [] }) 
           <F v={v} name="jumlah" label="Jumlah" type="number" min={1} req defaultValue={v.jumlah ?? 1} />
           <F v={v} name="vendor" label="Vendor / Supplier" />
           <F v={v} name="harga" label="Harga satuan (Rp)" type="number" min={0} req defaultValue={v.harga ? Math.round(v.harga) : ''} />
-          <S v={v} name="kondisi" label="Kondisi" opts={KONDISI} />
+          <S v={v} name="kondisi" label="Kondisi" opts={KONDISI.filter((k) => k !== 'dipinjam' || v.kondisi === 'dipinjam')} />
           <div className="fg"><label>Lokasi *</label><select name="lokasi_id" required defaultValue={String(v.lokasi_id ?? '')}><option value="">Pilih lokasi</option>{lokasi.map((l) => <option key={l.id} value={l.id}>{l.nama}</option>)}</select></div>
           {barang.kode_barang && <div className="fg"><label>Kode Barang</label><input value={barang.kode_barang} readOnly /></div>}
         </div>
