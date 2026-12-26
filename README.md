@@ -13,6 +13,9 @@ Jalankan `migration-004.sql` sekali di Neon SQL Editor (menambah tabel `lokasi` 
 ## Peminjaman dan Stok Opname
 Database lama: jalankan `migration-005.sql` sekali (tabel `peminjaman`, `opname`, `opname_item`).
 
+## Label QR, KIR, dan laporan triwulan
+Database lama: jalankan `migration-006.sql` sekali (kolom `penanggung_jawab` di tabel `lokasi`).
+
 ## Deploy ke Vercel
 Push ke GitHub, import di Vercel, isi env `DATABASE_URL` dan `AUTH_SECRET`, lalu Deploy.
 

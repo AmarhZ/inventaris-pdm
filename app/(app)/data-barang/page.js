@@ -21,7 +21,7 @@ export default async function DataBarang({ searchParams }) {
   const tabs = [['active', `Aktif (${c.a})`], ['inactive', `Nonaktif (${c.n})`], ['all', `Semua (${c.t})`]];
   return (
     <>
-      <PageTop title="Data Barang" subtitle="Kelola inventaris barang"><Link className="btn" href="/data-barang/baru">+ Tambah Barang</Link></PageTop>
+      <PageTop title="Data Barang" subtitle="Kelola inventaris barang"><Link className="btn o" href={`/label?${new URLSearchParams({ q, kategori: kat, pilih: 'semua' })}`}>Cetak Label</Link><Link className="btn" href="/data-barang/baru">+ Tambah Barang</Link></PageTop>
       <div className="card">
         <form className="fl" method="get">
           <input type="hidden" name="show" value={show} />

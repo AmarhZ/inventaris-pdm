@@ -24,7 +24,7 @@ export default async function Detail({ params }) {
     ['Detail', b.detail || '-']];
   return (
     <>
-      <PageTop title="Detail Barang" subtitle={b.kode_barang}><Link className="btn o" href="/data-barang">Kembali</Link></PageTop>
+      <PageTop title="Detail Barang" subtitle={b.kode_barang}><Link className="btn o" href={`/label?ids=${b.id}`}>Cetak Label</Link><Link className="btn o" href="/data-barang">Kembali</Link></PageTop>
       <div className="g2" style={{ gridTemplateColumns: '2fr 1fr' }}>
         <div>
           <div className="card" style={{ marginBottom: 16 }}><h2>Informasi Barang</h2><div className="kv">{rows.map(([k, v]) => [<span key={k}>{k}</span>, <div key={k + 'v'}>{v}</div>])}</div></div>

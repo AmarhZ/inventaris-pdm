@@ -2,6 +2,7 @@
 CREATE TABLE lokasi (
   id SERIAL PRIMARY KEY,
   nama VARCHAR(60) NOT NULL,
+  penanggung_jawab VARCHAR(100),
   created_at TIMESTAMPTZ DEFAULT now()
 );
 CREATE UNIQUE INDEX uq_lokasi_nama ON lokasi (lower(nama));

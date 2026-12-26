@@ -205,3 +205,19 @@ html body .app .alert-ok,html body .app .alert-err{animation:popIn .3s both}
 .banner.danger{background:#FBE0E0;border-color:#dc3545;border-left-color:#dc3545;color:#7a1c1c}
 .opstat{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}.opstat span{background:#F1F7EE;border:2px solid #cfdacb;border-radius:6px;padding:8px 14px;font-weight:600;font-size:13px}.opstat b{font-size:20px;font-weight:800;margin-right:4px;color:#14451A}
 .feed{margin-top:12px;display:grid;gap:8px}.feed>div{margin:0}
+
+/* ===== Label, KIR, cetak ===== */
+.lsheet{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:10px}
+.lbl{display:flex;gap:10px;align-items:center;border:2px dashed #8fa889;border-radius:6px;padding:10px;background:#fff;break-inside:avoid;page-break-inside:avoid}
+.lbl img,.lbl-ph{width:86px;height:86px;flex:none}.lbl-ph{background:#E4ECE0}
+.lbl-t{display:grid;gap:2px;min-width:0}.lbl-t small{font-size:8px;font-weight:800;letter-spacing:.06em;color:#2E7D32}.lbl-t b{font-size:15px;color:#14451A}.lbl-t span{font-size:12px;font-weight:700;overflow-wrap:anywhere}.lbl-t em{font-style:normal;font-size:10px;color:#5c6b5c}
+.kir-head{text-align:center;margin-bottom:16px}.kir-head small{font-weight:800;letter-spacing:.1em;color:#2E7D32}.kir-head h1{margin:4px 0 0;font-size:22px;letter-spacing:.04em;color:#14451A}
+.kir-meta{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.ttd{display:flex;justify-content:space-between;margin-top:40px;text-align:center;font-weight:600;gap:20px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.kcard{display:grid;gap:6px;background:#fff;border:2px solid #1B5E20;border-top:6px solid #4CAF50;border-radius:8px;padding:18px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.kcard:hover{transform:translateY(-3px);box-shadow:5px 6px 0 rgba(27,94,32,.22)}.kcard .ci{width:38px;height:38px;border-radius:6px;background:#2E7D32;color:#fff;display:flex;align-items:center;justify-content:center}
+.kcard b{font-size:17px;color:#14451A}.kcard small{color:#5c6b5c;font-weight:600}.kcard em{font-style:normal;font-weight:800;color:#14451A}
+.kst{display:flex;gap:12px;font-size:13px;font-weight:600}.kst b{font-size:16px;margin-right:3px}
+@page{margin:12mm}
+@media print{.noheader .top,.lpick{display:none!important}html body .app .card{border:0!important;box-shadow:none!important;padding:0!important}html body .app .main{padding:0}.lsheet{gap:4mm}.lbl{border:1px dashed #555}.kcard{break-inside:avoid}}

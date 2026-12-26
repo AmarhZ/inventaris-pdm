@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { logout } from '@/app/login/actions';
 import Icon from '@/components/Icon';
 const NAV = [
-  ['/dashboard', 'Dashboard', false, 'home'], ['/data-barang', 'Data Barang', true, 'box'], ['/lokasi', 'Lokasi', true, 'pin'], ['/scan-barang', 'Scan Barang', false, 'scan'], ['/peminjaman', 'Peminjaman', false, 'loan'], ['/opname', 'Stok Opname', false, 'clip'],
+  ['/dashboard', 'Dashboard', false, 'home'], ['/data-barang', 'Data Barang', true, 'box'], ['/lokasi', 'Lokasi', true, 'pin'], ['/kir', 'KIR Ruangan', false, 'book'], ['/label', 'Cetak Label', true, 'printer'], ['/scan-barang', 'Scan Barang', false, 'scan'], ['/peminjaman', 'Peminjaman', false, 'loan'], ['/opname', 'Stok Opname', false, 'clip'],
   ['/persetujuan', 'Persetujuan', true, 'check'], ['/riwayat', 'Riwayat', false, 'history'], ['/laporan', 'Laporan', true, 'chart'], ['/akun', 'Kelola Akun', true, 'users'],
 ];
 export default function Sidebar({ admin, pending = 0, terlambat = 0 }) {

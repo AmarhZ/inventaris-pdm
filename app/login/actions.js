@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { sql } from '@/lib/db';
 import { DUMMY_HASH, verifyPassword } from '@/lib/auth';
 import { createSession, destroySession } from '@/lib/session';
+import { safeNext } from './safe-next';
 export async function login(_prev, formData) {
   const username = String(formData.get('username') || '').trim();
   const password = String(formData.get('password') || '');
@@ -11,6 +12,6 @@ export async function login(_prev, formData) {
   const ok = verifyPassword(password, user?.password_hash ?? DUMMY_HASH);
   if (!user || !ok) return { error: 'Username atau password salah' };
   await createSession(user);
-  redirect('/dashboard');
+  redirect(safeNext(formData.get('next')));
 }
 export async function logout() { await destroySession(); redirect('/login'); }
