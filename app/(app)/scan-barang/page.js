@@ -15,7 +15,7 @@ export default async function ScanBarang({ searchParams }) {
   const s = await getSession();
   const kode = parseKode(sp.kode || '');
   let b = null;
-  if (kode) [b] = await sql`SELECT b.*, l.nama AS lokasi, to_char(b.tanggal_pembelian,'YYYY-MM-DD') AS tgl FROM barang b LEFT JOIN lokasi l ON l.id = b.lokasi_id WHERE b.kode_barang = ${kode} AND b.status = 'aktif'`;
+  if (kode) [b] = await sql`SELECT b.*, l.nama AS lokasi, to_char(b.tanggal_pembelian,'YYYY-MM-DD') AS tgl, (SELECT f.url FROM barang_foto f WHERE f.barang_id = b.id ORDER BY f.id LIMIT 1) AS foto FROM barang b LEFT JOIN lokasi l ON l.id = b.lokasi_id WHERE b.kode_barang = ${kode} AND b.status = 'aktif'`;
   const lokasi = b ? await sql`SELECT id, nama FROM lokasi ORDER BY nama` : [];
   const admin = isAdmin(s);
   const pinjam = b ? await sql`SELECT id, peminjam, jumlah, dicatat_oleh, to_char(tenggat, 'YYYY-MM-DD') AS tenggat, ((now() AT TIME ZONE 'Asia/Jakarta')::date - tenggat) AS telat FROM peminjaman WHERE barang_id = ${b.id} AND tgl_kembali IS NULL ORDER BY tenggat, id` : [];
@@ -42,6 +42,7 @@ export default async function ScanBarang({ searchParams }) {
           {b ? (
             <div className="card">
               <h2>Informasi Barang</h2>
+              {b.foto && <img className="thumb-lg" src={b.foto} alt={b.nama_barang} />}
               <div className="kv"><span>Kode</span><b>{b.kode_barang}</b><span>Nama</span><div>{b.nama_barang}</div><span>Kategori</span><div>{b.kategori}</div>
                 <span>Tgl Pembelian</span><div>{tgl(b.tgl)}</div><span>Jumlah</span><div>{b.jumlah} {b.unit}</div><span>Lokasi</span><div>{b.lokasi || 'Belum diatur'}</div><span>Vendor</span><div>{b.vendor || '-'}</div>
                 <span>Harga</span><div>{rp(b.harga)}</div><span>Kondisi</span><div><span className={`b ${badge(b.kondisi)}`}>{cap(b.kondisi)}</span></div></div>

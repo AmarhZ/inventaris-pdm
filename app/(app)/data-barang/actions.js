@@ -5,6 +5,7 @@ import { sql } from '@/lib/db';
 import { requireAdmin } from '@/lib/session';
 import { KATEGORI, KONDISI } from '@/lib/barang';
 import { logAktivitas, nextKode } from '@/lib/barang.server';
+import { hapusBerkas } from '@/lib/storage';
 
 async function lokasiAda(id) { const r = await sql`SELECT 1 AS x FROM lokasi WHERE id = ${id}`; return r.length > 0; }
 function parse(fd) {
@@ -61,7 +62,9 @@ export async function setAktif(id, aktif) {
 export async function hapusPermanen(id) {
   const s = await requireAdmin();
   if (s.role !== 'super_admin') throw new Error('Hanya Super Admin yang bisa menghapus permanen');
+  const fotos = await sql`SELECT url FROM barang_foto WHERE barang_id=${id}`;
   await sql`DELETE FROM barang WHERE id=${id}`;
+  for (const f of fotos) await hapusBerkas(f.url);
   revalidatePath('/data-barang');
   redirect('/data-barang?show=inactive');
 }

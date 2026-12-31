@@ -4,7 +4,9 @@ import PageTop from '@/components/PageTop';
 import Icon from '@/components/Icon';
 import CountUp from '@/components/CountUp';
 import { getSession, isAdmin } from '@/lib/session';
-import { badge, cap, tgl } from '@/lib/barang';
+import { badge, cap, hariIni, tgl } from '@/lib/barang';
+import { countServisJatuhTempo, getCfgSusut } from '@/lib/barang.server';
+import { totalBuku } from '@/lib/susut';
 export const dynamic = 'force-dynamic';
 const waktu = (d) => new Date(d).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' });
 const KAT = { Elektronik: ['#2196F3', 'laptop'], Mebler: ['#8D6E63', 'chair'], Kendaraan: ['#FF7043', 'car'], 'Pecah belah': ['#9C27B0', 'cup'], Kebersihan: ['#26A69A', 'broom'] };
@@ -57,7 +59,7 @@ export default async function Dashboard() {
   const own = admin ? '' : s.username;
   const cy = new Date().getFullYear();
   const [pend] = admin ? await sql`SELECT (SELECT COUNT(*) FROM mutasi WHERE status='pending')::int AS m, (SELECT COUNT(*) FROM request_barang WHERE status='pending')::int AS r` : [{ m: 0, r: 0 }];
-  const [[st], kondisi, kategori, lokasi, perhatian, terbaru, tren, logs, pinjamList, [pj], opnameRun] = await Promise.all([
+  const [[st], kondisi, kategori, lokasi, perhatian, terbaru, tren, logs, pinjamList, [pj], opnameRun, semuaBarang, cfgS] = await Promise.all([
     sql`SELECT COUNT(*)::int AS total, COUNT(DISTINCT kategori)::int AS kat, COALESCE(SUM(harga*jumlah),0)::float AS nilai,
         COUNT(*) FILTER (WHERE kondisi IN ('rusak ringan','rusak berat','rusak'))::int AS rusak, COUNT(*) FILTER (WHERE kondisi IN ('baik','aktif'))::int AS sehat FROM barang WHERE status='aktif'`,
     sql`SELECT kondisi AS label, COUNT(*)::int AS n FROM barang WHERE status='aktif' GROUP BY kondisi ORDER BY n DESC`,
@@ -72,11 +74,15 @@ export default async function Dashboard() {
         WHERE p.tgl_kembali IS NULL AND (${own} = '' OR p.dicatat_oleh = ${own}) ORDER BY p.tenggat, p.id LIMIT 5`,
     sql`SELECT COUNT(*)::int AS n, COUNT(*) FILTER (WHERE tenggat < (now() AT TIME ZONE 'Asia/Jakarta')::date)::int AS telat FROM peminjaman WHERE tgl_kembali IS NULL AND (${own} = '' OR dicatat_oleh = ${own})`,
     sql`SELECT o.id, o.nama, COUNT(i.id) FILTER (WHERE i.status <> 'salah_lokasi')::int AS total, COUNT(*) FILTER (WHERE i.status = 'ditemukan')::int AS ok FROM opname o LEFT JOIN opname_item i ON i.opname_id = o.id WHERE o.status = 'berjalan' GROUP BY o.id ORDER BY o.created_at DESC LIMIT 3`,
+    sql`SELECT kategori, harga::float AS harga, jumlah, to_char(tanggal_pembelian, 'YYYY-MM-DD') AS tgl FROM barang WHERE status = 'aktif'`,
+    getCfgSusut(),
   ]);
+  const servisDue = admin ? await countServisJatuhTempo() : 0;
+  const nilaiBuku = totalBuku(semuaBarang, cfgS, hariIni());
   const years = Array.from({ length: 5 }, (_, i) => cy - 4 + i).map((y) => ({ y, v: tren.find((t) => t.y === y)?.v || 0 }));
   const pct = st.total ? Math.round((st.sehat / st.total) * 100) : 0;
   const maxLok = Math.max(1, ...lokasi.map((l) => l.n));
-  const cards = [['#4CAF50', 'Total Barang', st.total, '', 'box'], ['#FFC107', 'Total Kategori', st.kat, '', 'tag'], ['#2196F3', 'Total Nilai Aset', st.nilai, 'Rp ', 'wallet'], ['#dc3545', 'Barang Rusak', st.rusak, '', 'alert']];
+  const cards = [['#4CAF50', 'Total Barang', st.total, '', 'box'], ['#FFC107', 'Total Kategori', st.kat, '', 'tag'], ['#2196F3', 'Total Nilai Aset', st.nilai, 'Rp ', 'wallet'], ['#8D6E63', 'Nilai Buku', nilaiBuku, 'Rp ', 'chart'], ['#dc3545', 'Barang Rusak', st.rusak, '', 'alert']];
   const aksi = admin ? [['/data-barang/baru', 'Tambah Barang', 'plus'], ['/scan-barang', 'Scan QR', 'scan'], ['/laporan', 'Laporan', 'chart'], ['/persetujuan', 'Persetujuan', 'check']] : [['/scan-barang', 'Scan QR', 'scan'], ['/riwayat', 'Riwayat Saya', 'history']];
   const tglHero = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
   const tip = TIPS[Math.floor(Math.random() * TIPS.length)];
@@ -89,6 +95,7 @@ export default async function Dashboard() {
       </section>
       {pend.m + pend.r > 0 && <div className="banner"><span>{pend.m + pend.r} pengajuan menunggu persetujuan: {pend.m} mutasi dan {pend.r} request barang</span><Link className="btn" href="/persetujuan">Tinjau</Link></div>}
       {pj.telat > 0 && <div className="banner danger"><span>{pj.telat} peminjaman melewati tenggat dan belum dikembalikan</span><Link className="btn" href="/peminjaman?tab=terlambat">Lihat</Link></div>}
+      {servisDue > 0 && <div className="banner danger"><span>{servisDue} jadwal servis sudah jatuh tempo</span><Link className="btn" href="/servis">Lihat</Link></div>}
       <div className="st">{cards.map(([c, l, v, pre, ic]) => (
         <div className="card" key={l} style={{ display: 'flex', gap: 14, alignItems: 'center' }}><div className="ic" style={{ background: c }}><Icon name={ic} size={22} /></div><div><small>{l}</small><b><CountUp value={v} prefix={pre} /></b></div></div>
       ))}</div>

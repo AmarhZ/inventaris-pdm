@@ -13,6 +13,8 @@ export default async function Laporan({ searchParams }) {
   const sum = (k) => data.reduce((a, r) => a + Number(r[k] || 0), 0);
   const top = (k) => { const c = {}; data.forEach((r) => { c[r[k]] = (c[r[k]] || 0) + 1; }); const e = Object.entries(c).sort((a, b) => b[1] - a[1])[0]; return e ? e[0] : '-'; };
   const stats = {
+    penyusutan: [['Nilai Perolehan', rp(sum('perolehan'))], ['Akumulasi Penyusutan', rp(sum('akumulasi'))], ['Nilai Buku', rp(sum('nilaiBuku'))], ['Habis Disusutkan', data.filter((r) => r.penuh).length]],
+    servis: [['Total Servis', data.length], ['Total Biaya', rp(sum('biaya'))], ['Perbaikan', data.filter((r) => r.jenis === 'perbaikan').length], ['Barang Diservis', new Set(data.map((r) => r.kode_barang)).size]],
     triwulan: [['Total Mutasi', data.length], ['Barang Dipindah', new Set(data.map((r) => r.kode_barang)).size], ['Asal Terbanyak', top('dari_lokasi')], ['Tujuan Terbanyak', top('ke_lokasi')]],
     kategori: [['Total Kategori', data.length], ['Total Barang', sum('jumlah_barang')], ['Total Unit', sum('total_unit')], ['Total Nilai', rp(sum('total_nilai'))]],
     lokasi: [['Total Lokasi', data.length], ['Total Barang', sum('jumlah_barang')], ['Total Unit', sum('total_unit')], ['Total Nilai', rp(sum('total_nilai'))]],
@@ -25,11 +27,11 @@ export default async function Laporan({ searchParams }) {
   const max = chart ? Math.max(1, ...chart.map((c) => c.v)) : 1;
   const qs = new URLSearchParams({ type: p.type, tahun: p.tahun, triwulan: p.triwulan, kategori: p.kategori, kondisi: p.kondisi }).toString();
   const years = Array.from({ length: 6 }, (_, i) => new Date().getFullYear() - i);
-  const showKat = !['mutasi', 'peminjaman', 'triwulan'].includes(p.type), showKon = p.type === 'kategori' || p.type === 'rusak', showYear = ['perolehan', 'mutasi', 'peminjaman', 'triwulan'].includes(p.type);
+  const showKat = !['mutasi', 'peminjaman', 'triwulan', 'servis'].includes(p.type), showKon = p.type === 'kategori' || p.type === 'rusak', showYear = ['perolehan', 'mutasi', 'peminjaman', 'triwulan', 'servis'].includes(p.type);
   return (
     <>
       <PageTop title="Laporan Inventaris" subtitle="Buat, cetak, dan ekspor laporan">
-        <a className="btn noprint" href={`/laporan/export?${qs}`}>Ekspor Excel (CSV)</a><PrintButton />
+        {p.type === 'penyusutan' && <Link className="btn o noprint" href="/laporan/pengaturan">Atur Umur Ekonomis</Link>}<a className="btn noprint" href={`/laporan/export?${qs}`}>Ekspor Excel (CSV)</a><PrintButton />
       </PageTop>
       <div className="card">
         <div className="tabs noprint">{Object.entries(TYPES).map(([k, t]) => <Link key={k} href={`/laporan?type=${k}`} className={p.type === k ? 'on' : ''}>{t.label}</Link>)}</div>

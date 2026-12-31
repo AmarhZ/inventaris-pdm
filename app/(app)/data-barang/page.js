@@ -12,7 +12,7 @@ export default async function DataBarang({ searchParams }) {
   const sf = show === 'active' ? 'aktif' : show === 'inactive' ? 'tidak_aktif' : '';
   const like = `%${q}%`;
   const [rows, [c]] = await Promise.all([
-    sql`SELECT b.id, b.kode_barang, b.nama_barang, b.kategori, b.jumlah, b.unit, b.harga, b.kondisi, b.status, l.nama AS lokasi, (SELECT COALESCE(SUM(p.jumlah), 0)::int FROM peminjaman p WHERE p.barang_id = b.id AND p.tgl_kembali IS NULL) AS dipinjam FROM barang b LEFT JOIN lokasi l ON l.id = b.lokasi_id
+    sql`SELECT b.id, b.kode_barang, b.nama_barang, b.kategori, b.jumlah, b.unit, b.harga, b.kondisi, b.status, l.nama AS lokasi, (SELECT COALESCE(SUM(p.jumlah), 0)::int FROM peminjaman p WHERE p.barang_id = b.id AND p.tgl_kembali IS NULL) AS dipinjam, (SELECT f.url FROM barang_foto f WHERE f.barang_id = b.id ORDER BY f.id LIMIT 1) AS foto FROM barang b LEFT JOIN lokasi l ON l.id = b.lokasi_id
         WHERE (${sf} = '' OR status = ${sf}) AND (${q} = '' OR nama_barang ILIKE ${like} OR kode_barang ILIKE ${like} OR vendor ILIKE ${like})
         AND (${kat} = '' OR kategori = ${kat}) AND (${kon} = '' OR kondisi = ${kon}) ORDER BY b.created_at DESC`,
     sql`SELECT COUNT(*) FILTER (WHERE status='aktif')::int AS a, COUNT(*) FILTER (WHERE status='tidak_aktif')::int AS n, COUNT(*)::int AS t FROM barang`,
@@ -36,7 +36,7 @@ export default async function DataBarang({ searchParams }) {
           <tbody>{rows.length ? rows.map((r) => (
             <tr key={r.id}>
               <td><b>{r.kode_barang}</b>{r.status !== 'aktif' && <> <span className="b d">Nonaktif</span></>}</td>
-              <td>{r.nama_barang}{r.dipinjam > 0 && <> <span className="b w">Dipinjam {r.dipinjam}</span></>}</td><td>{r.kategori}</td><td>{r.jumlah} {r.unit}</td><td>{rp(r.harga)}</td>
+              <td>{r.foto && <img className="thumb" src={r.foto} alt="" loading="lazy" />}{r.nama_barang}{r.dipinjam > 0 && <> <span className="b w">Dipinjam {r.dipinjam}</span></>}</td><td>{r.kategori}</td><td>{r.jumlah} {r.unit}</td><td>{rp(r.harga)}</td>
               <td>{r.lokasi || '-'}</td><td><span className={`b ${badge(r.kondisi)}`}>{cap(r.kondisi)}</span></td>
               <td><Link className="btn o" style={{ padding: '6px 12px' }} href={`/data-barang/${r.id}`}>Detail</Link></td>
             </tr>
